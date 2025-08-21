@@ -1,0 +1,222 @@
+:root{
+    --Red500: hsl(10, 79%, 65%);
+    --Blue300: hsl(186, 34%, 65%);
+    --Brown950: hsl(25, 47%, 15%);
+    --Brown400: hsl(28, 10%, 53%);
+    --Red100: hsl(26, 66%, 93%);
+    --white:hsl(0, 0%, 100%);
+    --chartBg:hsl(33 100% 98% );
+    --fsBody:18px;
+    --fFamily:"DM Sans",sans-serif;
+    --fwRegular:400;
+    --fwBold:700;
+}
+*,*::before,*::after{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: var(--fFamily);
+    font-size: var(--fsBody);
+    overflow: hidden scroll;
+}
+h1{
+    font-weight: var(--fwBold);
+}
+p{
+    font-weight: var(--fwRegular);
+}
+.main-container{
+    height: 100vh;
+    max-width: 100%;
+    background-color: var(--Red100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding-bottom: 3.5rem;
+}
+.expenss-chart-component{
+    width: 550px;
+}
+.chart-header{
+    background-color: var(--Red500);
+    margin-bottom: 1rem;
+}
+.header-content{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.header-text{
+    font-weight: var(--fwRegular);
+    color: var(--Red100);
+    font-size: 16px;
+    letter-spacing: 0.5px;
+}
+.header-balance{
+    color:var(--white);
+    font-size: 30px;
+    letter-spacing: 1px;
+}
+.chart-header,.expenss-chart{
+    border-radius: 1rem;
+    padding: 2rem;
+}
+.expenss-chart{
+    background-color: var(--chartBg);
+}
+.title{
+    font-size:29px;
+    color: var(--Brown950);
+    letter-spacing: 1px;
+}
+.text{
+    font-size: 16px;
+}
+.chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  height: 200px;
+  margin: 30px 0;
+}
+.bar-wrapper {
+  display: flex;              
+  flex-direction: column;    
+  justify-content: flex-end;  
+  align-items: center;       
+  position: relative;
+  height: 100%;              
+  text-align: center;
+}
+.bar {
+  width: 50px;
+  background-color: var(--Red500);
+  border-radius: 5px;
+  margin: 0 auto;
+  cursor: pointer;
+  transition: opacity 0.3s;
+  align-self: center;        
+}
+.bar:hover {
+  opacity: 0.7;
+}
+.bar.highlight {
+  background-color:var(--Blue300);
+}
+.tooltip {
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--Brown950);
+  color:var(--white);
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  display: none;
+}
+.bar-wrapper:hover .tooltip {
+  display: block;
+}
+.day {
+  margin-top: 5px;
+  font-size: 14px;
+  color:var(--Brown400);
+}
+.chart-footer{
+    padding-top: 2rem;
+    border-top: 2px solid hsl(33, 15%, 85%);
+}
+.footer-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.bold-text{
+    color: var(--Brown950);
+    font-weight: var(--fwBold);
+    letter-spacing: 1px;
+    text-align: right;
+}
+.total-balance{
+    font-size: 42px;
+    color: var(--Brown950);
+    letter-spacing: 1.5px;
+}
+.brown-text{
+    color: var(--Brown400);
+    font-weight: var(--fwRegular);
+}
+span{
+    display: block;
+}
+.attribution {
+    position: absolute;
+    bottom: 2rem;
+    font-size: 12px; 
+    text-align: center; 
+    font-weight: var(--fwRegular);
+    color: var(--Brown950);
+}
+.attribution a {
+    font-size: 12px;
+    text-decoration: none;
+    color:hsl(294, 100%, 50%);
+    font-weight: var(--fwBold);
+}
+
+@media screen and (max-width:550px) {
+    .main-container{
+        padding-inline: 1rem;
+    }
+    .expensive-chart-component{
+        width: 100%;
+    }
+    .chart-header,.expensive-chart{
+        padding: 1.5rem;
+    }
+    .bar{
+        width: 35px;
+    }
+}
+
+@media screen and (max-width:425px) { 
+    .title{
+        font-size: 22px;
+    } 
+    .bar{
+        width: 28px;
+    }
+    .header-balance,.total-balance{
+        font-size: 26px;
+    }
+    .brown-text{
+        font-size: 14px;
+    }
+    .footer-item{
+        align-self: flex-end;
+        margin-top: 10px;
+    }
+}
+
+@media screen and (max-width:375px) {
+    .main-container{
+        padding-bottom: 2rem;
+    }
+    .day,.brown-text{
+        font-size: 12px;
+    }
+    .bar{
+        width: 25px;
+    }
+    .attribution,.attribution a {
+        font-size: 10px;
+    }
+    .attribution{
+        bottom: 1rem;
+    }
+}
